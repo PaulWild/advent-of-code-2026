@@ -1,0 +1,21 @@
+{
+  "name": "Fortran Dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y gfortran make cmake gdb pipx && pipx install fortls",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "fortran-lang.linter-gfortran"
+      ],
+      "settings": {
+        "fortran.linter.compiler": "gfortran",
+        "fortran.linter.compilerPath": "/usr/bin/gfortran",
+        "fortran.fortls.path": "/home/vscode/.local/bin/fortls"
+      }
+    }
+  },
+  "remoteUser": "vscode"
+}
