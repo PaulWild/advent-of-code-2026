@@ -1,6 +1,6 @@
 FC      := gfortran
 FFLAGS  := -std=f2018 -Wall -Wextra -g -fcheck=all -fbacktrace
-DAY     ?= 02
+DAY     ?= 01
 FOLDER  := day-$(DAY)
 BUILD   := $(FOLDER)/build
 SRCS    := $(wildcard $(FOLDER)/*.f90)
