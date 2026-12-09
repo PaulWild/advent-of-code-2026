@@ -4,11 +4,12 @@
   "features": {
     "ghcr.io/devcontainers/features/common-utils:2": {}
   },
-  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y gfortran make cmake gdb pipx && pipx install fortls",
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y gfortran make cmake gdb pipx && pipx install fortls && pipx install fprettify",
   "customizations": {
     "vscode": {
       "extensions": [
-        "fortran-lang.linter-gfortran"
+        "fortran-lang.linter-gfortran",
+        "ms-vscode.makefile-tools"
       ],
       "settings": {
         "fortran.linter.compiler": "gfortran",
