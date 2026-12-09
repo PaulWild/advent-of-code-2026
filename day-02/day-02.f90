@@ -1,38 +1,39 @@
 program day02
-   use aoc_helpers
 
    implicit none
 
-   integer :: io, ios, counts(6) = 0, s = 1,  i
+   integer :: io, counts(6), s, i, travelled
+   integer, allocatable :: pos(:)
    character(:), allocatable :: prog, rearranged_prog
-   character(6) :: roygbv = "roygbv"
    character(6) :: roygbv_ordered = "rvbgyo"
-   character(1) :: instruction
+   character(1), allocatable :: chars(:)
 
    character(1024) :: line
 
    open (newunit=io, file="input.txt", status="old", action="read", form="formatted")
 
-   read (io, *, iostat=ios) line
+   read (io, *) line
    prog = trim(line)
    close (io)
 
-   print *, "Part 1:", calculateDistance(prog, roygbv)
+
+   pos = [1, index("roygbv", transfer(prog, "a", len(prog)))]
+   travelled = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, 6) + 1)
+   print *, "Part 1:", travelled
 
    rearranged_prog = prog
-   do i = 1, len(prog)
-      instruction = prog(i:i)
-      counts(index(roygbv_ordered, instruction)) = counts(index(roygbv_ordered, instruction)) + 1
+   chars = transfer(prog, "a", len(prog))
+   do i = 1, 6
+      counts(i) = count(chars == roygbv_ordered(i:i))
    end do
 
+   s=1
    do i = 1, size(counts)
-      if (counts(i) .ne. 0) then
          rearranged_prog(s:(s + counts(i) - 1)) = repeat(roygbv_ordered(i:i), counts(i))
          s = s + counts(i)
-      end if
-
    end do
 
-   print *, "Part 2:", calculateDistance(rearranged_prog, roygbv)
-
+   pos = [1, index("roygbv", transfer(rearranged_prog, "a", len(rearranged_prog)))]
+   travelled = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, 6) + 1)
+   print *, "Part 2:", travelled
 end program day02

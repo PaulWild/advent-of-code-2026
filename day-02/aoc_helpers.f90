@@ -7,26 +7,10 @@ module aoc_helpers
 contains
    function calculateDistance(program, map) result(travelled)
       character(*), intent(in) :: program, map
-      character(1) :: instruction
-      integer ::  i, tmp_idx, program_idx, travelled
+      integer :: travelled
+      integer, allocatable :: pos(:)
 
-      tmp_idx = 1
-      program_idx = 1
-      travelled = 0
-      do i = 1, len(program)
-         instruction = program(i:i)
-
-         tmp_idx = index(map, instruction)
-
-         if (tmp_idx < program_idx) then
-            travelled = travelled + (6 - (program_idx - tmp_idx))
-         else if (tmp_idx > program_idx) then
-            travelled = travelled + tmp_idx - program_idx
-         else
-            travelled = travelled + 6
-         end if
-
-         program_idx = tmp_idx
-      end do
+      pos = [1, index(map, transfer(program, "a", len(program)))]
+      travelled = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, len(map)) + 1)
    end function calculateDistance
 end module aoc_helpers

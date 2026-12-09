@@ -4,7 +4,6 @@ program day03
     integer :: io, ncols, n, totals, rot
     character(1), allocatable :: cells(:,:)
     logical, allocatable :: grid(:,:)
-    integer, allocatable :: sqaureMask(:,:)
     character(256) :: fmt
     character(1024) :: line
  
@@ -13,7 +12,6 @@ program day03
     read(io, '(a)') line
     ncols = len_trim(line)
     allocate(cells(ncols,ncols))
-    allocate(sqaureMask(ncols,ncols))
 
     rewind(io)
  
