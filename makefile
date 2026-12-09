@@ -1,18 +1,23 @@
-FC:=gfortran
-DAY:=02
-FOLDER:= day-$(DAY)
-SRCS = $(wildcard $(FOLDER)/*.f90)
-PROGRAM = output
+FC      := gfortran
+FFLAGS  := -std=f2018 -Wall -Wextra -g -fcheck=all -fbacktrace
+DAY     ?= 02
+FOLDER  := day-$(DAY)
+BUILD   := $(FOLDER)/build
+SRCS    := $(wildcard $(FOLDER)/*.f90)
+PROGRAM := $(FOLDER)/output
 
-.PHONY: all clean
+.PHONY: all run clean
 
-all: $(PROGRAM) run
+all: run
 
-$(PROGRAM): $(SRCS)
-	$(FC) -o $(FOLDER)/$@ $^
+$(PROGRAM): $(SRCS) | $(BUILD)
+	$(FC) $(FFLAGS) -J$(BUILD) -o $@ $^
 
-run: 
-	(cd $(FOLDER) && ./$(PROGRAM))
+$(BUILD):
+	mkdir -p $@
+
+run: $(PROGRAM)
+	cd $(FOLDER) && ./output
 
 clean:
-	rm -rf  */output
+	rm -rf */output */build

@@ -3,7 +3,7 @@ program day02
 
    implicit none
 
-   integer :: io, ios, counts(6) = 0, s = 1, result, i, result2
+   integer :: io, ios, counts(6) = 0, s = 1,  i
    character(:), allocatable :: prog, rearranged_prog
    character(6) :: roygbv = "roygbv"
    character(6) :: roygbv_ordered = "rvbgyo"
