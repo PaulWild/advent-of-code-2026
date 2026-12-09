@@ -1,9 +1,12 @@
 program day03
-    implicit none
+    use aoc_day03
     
-    integer :: io, ios, ncols
+    implicit none
+
+    integer :: io, ios, ncols, i, j, n, totals
     character(1), allocatable :: cells(:,:)
-    integer, allocatable :: grid(:,:)
+    logical, allocatable :: grid(:,:)
+    integer, allocatable :: sqaureMask(:,:)
     character(256) :: fmt
 
 
@@ -12,9 +15,10 @@ program day03
     open (newunit=io, file="input.txt", status="old", action="read", form="formatted")
 
 
-    read(io, *, iostat=ios) line
+    read(io, '(a)', iostat=ios) line
     ncols = len_trim(line)
     allocate(cells(ncols,ncols))
+    allocate(sqaureMask(ncols,ncols))
 
     rewind(io)
  
@@ -22,10 +26,29 @@ program day03
     read (io, fmt, iostat=ios) cells
     close (io)
 
-    grid = merge(1,0,cells=='#')
+    grid = cells=='#'
 
-    print *, grid
+    
+    print *, ncols
+    
+    totals = 0
+    do n=1, ncols-1
+        do concurrent (i=1:ncols, j=1:ncols)
+            sqaureMask(i,j)=isSquare(grid,i,j,n)
+        end do
+        totals = totals + sum(sqaureMask)
+    end do 
 
+    print *, "Part 1:", totals
 
- 
+    totals = 0
+    do n=1, ncols-1
+        do concurrent (i=1:ncols, j=1:ncols)
+            sqaureMask(i,j)=isSquareWithRotation(grid,i,j,n)
+        end do
+        totals = totals + sum(sqaureMask)
+    end do 
+
+    print *, "Part 2:", totals
+
 end program day03
