@@ -1,39 +1,29 @@
 program day02
-
    implicit none
 
-   integer :: io, counts(6), s, i, travelled
-   integer, allocatable :: pos(:)
-   character(:), allocatable :: prog, rearranged_prog
-   character(6) :: roygbv_ordered = "rvbgyo"
+   character(*), parameter :: wheel = "roygbv"
+   character(*), parameter :: order = "rvbgyo"
+   integer :: io, i
+   character(1024) :: line
    character(1), allocatable :: chars(:)
 
-   character(1024) :: line
-
-   open (newunit=io, file="input.txt", status="old", action="read", form="formatted")
-
-   read (io, *) line
-   prog = trim(line)
+   open (newunit=io, file="input.txt", status="old", action="read")
+   read (io, '(a)') line
    close (io)
 
+   chars = transfer(trim(line), "a", len_trim(line))
 
-   pos = [1, index("roygbv", transfer(prog, "a", len(prog)))]
-   travelled = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, 6) + 1)
-   print *, "Part 1:", travelled
+   print *, "Part 1:", distance(chars)
+   print *, "Part 2:", distance([(pack(chars, chars == order(i:i)), i = 1, len(order))])
 
-   rearranged_prog = prog
-   chars = transfer(prog, "a", len(prog))
-   do i = 1, 6
-      counts(i) = count(chars == roygbv_ordered(i:i))
-   end do
+contains
 
-   s=1
-   do i = 1, size(counts)
-         rearranged_prog(s:(s + counts(i) - 1)) = repeat(roygbv_ordered(i:i), counts(i))
-         s = s + counts(i)
-   end do
+   pure integer function distance(c)
+      character(1), intent(in) :: c(:)
+      integer, allocatable :: pos(:)
 
-   pos = [1, index("roygbv", transfer(rearranged_prog, "a", len(rearranged_prog)))]
-   travelled = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, 6) + 1)
-   print *, "Part 2:", travelled
+      pos = [1, index(wheel, c)]
+      distance = sum(modulo(pos(2:) - pos(:size(pos)-1) - 1, len(wheel)) + 1)
+   end function distance
+
 end program day02
